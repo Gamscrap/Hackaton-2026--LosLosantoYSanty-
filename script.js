@@ -135,5 +135,10 @@ for (let dia = 1; dia <= diasDelMes; dia++) {
 
 
 
+const test_text = document.getElementById('texto');
+let texto = test_text.value;
 
-const eventoDiv = document.getElementById('Evento');
+test_text.addEventListener('enter', () => {
+    texto = test_text.value;
+    console.log(`Texto ingresado: ${texto}`);
+});
