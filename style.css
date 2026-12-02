@@ -2,16 +2,6 @@ body {
     background-color: rgb(159, 247, 218);
 }
 
-a {
-    font-size: 10px;
-}
-
-.Titulos {
-    text-decoration: underline;
-    color: brown;
-    font-size: 45px; text-align: center;
-}
-
 .Portada {
     text-align: center;
     text-decoration: underline;
@@ -20,39 +10,7 @@ a {
     font-family: 'Arial Black';
 }
 
-.SubPortada {
-    font-style: italic;
-    font-family: 'Comic Sans MS';
-}
-
-h6 {
-    font-style: italic;
-    font-family: 'Comic Sans MS';
-}
-
-/*Especificamente creados para la clase "DOM 3":*/
-.bloque {
-    background-color: greenyellow;
-}
-
-.red {
-    background-color: red;
-}
-
-.blue {
-    background-color: blue;
-}
-
-.boton {
-    background-color: blueviolet;
-}
-
-/*Cuando pasas el puntero cambia de color */
-.boton:hover{
-    background-color: yellow;
-}
-/*En 'JS' ay otra forma de hacerlo.*/
-
+/* ---------- Calendario ---------- */
 
 #calendario {
     max-width: 420px;
@@ -77,6 +35,7 @@ h6 {
     border: 0;
     cursor: pointer;
     font: inherit;
+    position: relative;
 }
 
 .dia:hover {
@@ -88,7 +47,88 @@ h6 {
     color: white;
 }
 
+/* Puntito en los días que tienen eventos */
+.dia.con-eventos::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e53935;
+}
+
+.dia.seleccionado.con-eventos::after {
+    background: white;
+}
+
 .nombre-dia {
     font-weight: bold;
     background: lightblue;
+}
+
+/* ---------- Eventos del día ---------- */
+
+#Evento {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.evento-item small {
+    color: #555;
+}
+
+/* ---------- Formulario ---------- */
+
+#form-evento {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#form-evento h3 {
+    margin: 0;
+}
+
+#form-evento label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: bold;
+}
+
+#form-evento input,
+#form-evento select,
+#form-evento textarea {
+    font: inherit;
+    font-weight: normal;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#form-evento button {
+    padding: 10px;
+    border: 0;
+    border-radius: 5px;
+    background: #1976d2;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#form-evento button:hover {
+    background: #1565c0;
+}
+
+#form-mensaje {
+    margin: 0;
+    min-height: 1em;
 }
