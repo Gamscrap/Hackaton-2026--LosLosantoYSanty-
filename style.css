@@ -1,0 +1,94 @@
+body {
+    background-color: rgb(159, 247, 218);
+}
+
+a {
+    font-size: 10px;
+}
+
+.Titulos {
+    text-decoration: underline;
+    color: brown;
+    font-size: 45px; text-align: center;
+}
+
+.Portada {
+    text-align: center;
+    text-decoration: underline;
+    font-size: 20px;
+    font-style: italic;
+    font-family: 'Arial Black';
+}
+
+.SubPortada {
+    font-style: italic;
+    font-family: 'Comic Sans MS';
+}
+
+h6 {
+    font-style: italic;
+    font-family: 'Comic Sans MS';
+}
+
+/*Especificamente creados para la clase "DOM 3":*/
+.bloque {
+    background-color: greenyellow;
+}
+
+.red {
+    background-color: red;
+}
+
+.blue {
+    background-color: blue;
+}
+
+.boton {
+    background-color: blueviolet;
+}
+
+/*Cuando pasas el puntero cambia de color */
+.boton:hover{
+    background-color: yellow;
+}
+/*En 'JS' ay otra forma de hacerlo.*/
+
+
+#calendario {
+    max-width: 420px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+#calendario h2 {
+    grid-column: 1 / -1;
+}
+
+.dia, .nombre-dia {
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+}
+
+.dia {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.dia:hover {
+    background: #e3f2fd;
+}
+
+.dia.seleccionado {
+    background: #1976d2;
+    color: white;
+}
+
+.nombre-dia {
+    font-weight: bold;
+    background: lightblue;
+}

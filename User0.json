@@ -1,0 +1,28 @@
+{
+    "nombre": "John Doe",
+    "email": "john.doe@example.com",
+
+    "eventos": {
+        "2026": {
+            "12": {
+                "1": [
+                    {
+                        "titulo": "Reunión de trabajo",
+                        "hora": "10:00"
+                    },
+                    {
+                        "titulo": "Cumpleaños de Ana",
+                        "hora": "18:00"
+                    }
+                ],
+
+                "15": [
+                    {
+                        "titulo": "Dentista",
+                        "hora": "09:00"
+                    }
+                ]
+            }
+        }
+    }
+}
