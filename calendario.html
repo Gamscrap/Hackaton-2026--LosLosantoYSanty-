@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./style.css">
+        <title>Calendario de salud</title>
+    </head>
+
+    <body>
+        <a href="./main.html">← Volver al inicio</a>
+
+        <p class="Portada">
+            Prototipo de Calendario
+        </p>
+        <hr>
+
+        <div id="calendario"></div>
+        <div id="Evento"></div>
+
+        <form id="form-evento">
+            <h3>Nuevo evento</h3>
+
+            <label>Fecha
+                <input type="date" id="evento-fecha" required>
+            </label>
+
+            <label>Título
+                <input type="text" id="evento-titulo" maxlength="80" placeholder="Ej: Ibuprofeno 400 mg" required>
+            </label>
+
+            <label>Hora
+                <input type="time" id="evento-hora" required>
+            </label>
+
+            <label>Tipo
+                <select id="evento-tipo">
+                    <option value="pastilla">Pastilla</option>
+                    <option value="turno">Turno médico</option>
+                    <option value="vacuna">Vacuna</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </label>
+
+            <label>Notas
+                <textarea id="evento-notas" rows="3" placeholder="Opcional"></textarea>
+            </label>
+
+            <button type="submit">Guardar evento</button>
+            <p id="form-mensaje" aria-live="polite"></p>
+        </form>
+
+        <script src="./clases.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
