@@ -6,6 +6,10 @@ class Fecha {
     }
 }
 
+// Carpeta donde está este archivo (la raíz del proyecto), para encontrar los JSON
+// sin importar desde qué carpeta se abra la página
+const BASE_DATOS = new URL('.', document.currentScript.src);
+
 class Evento_dia {
     // Cache compartido: el JSON de cada usuario se descarga una sola vez
     static cacheJSON = {};
@@ -29,7 +33,7 @@ class Evento_dia {
     // Descarga el JSON del usuario la primera vez y después usa el cache
     cargarJSON() {
         if (!Evento_dia.cacheJSON[this.usuario]) {
-            Evento_dia.cacheJSON[this.usuario] = fetch(`./User${this.usuario}.json`)
+            Evento_dia.cacheJSON[this.usuario] = fetch(new URL(`User${this.usuario}.json`, BASE_DATOS))
                 .then(response => {
                     if (!response.ok) {
                         throw new Error("Error al obtener el archivo JSON");

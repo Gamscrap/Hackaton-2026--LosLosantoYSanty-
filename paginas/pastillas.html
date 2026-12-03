@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../styles/styleCalendario.css">
+        <title>Remedios</title>
+    </head>
+
+    <body>
+        <a href="../index.html">← Volver al inicio</a>
+
+        <p class="Portada">
+            Prototipo de stock de remedios
+        </p>
+
+        <section id="lista-remedios"></section>
+
+        <form id="form-remedios" class="tarjeta-form">
+            <h3>Nuevo remedio</h3>
+
+            <label>Nombre
+                <input type="text" id="remedio-nombre" maxlength="60" placeholder="Ej: Ibuprofeno" required>
+            </label>
+
+            <label>Dosis de cada pastilla
+                <span class="fila">
+                    <input type="number" id="remedio-dosis" min="0.01" step="any" placeholder="400" required>
+                    <select id="remedio-unidad">
+                        <option value="g">g</option>
+                        <option value="mg">mg</option>
+                    </select>
+                </span>
+            </label>
+
+            <label>Pastillas por caja
+                <input type="number" id="remedio-caja" min="1" step="1" placeholder="30" required>
+            </label>
+
+            <label>Pastillas que tenés ahora
+                <input type="number" id="remedio-stock" min="0" step="0.5" placeholder="Vacío = una caja entera">
+            </label>
+
+            <label>Pastillas por día de toma
+                <input type="number" id="remedio-por-dia" min="0.5" step="0.5" value="1" required>
+            </label>
+
+            <fieldset class="dias-semana">
+                <legend>¿Qué días lo toma?</legend>
+                <label><input type="checkbox" id="remedio-todos-los-dias" checked> Todos los días</label>
+                <label><input type="checkbox" name="dia-semana" value="1" checked> Lun</label>
+                <label><input type="checkbox" name="dia-semana" value="2" checked> Mar</label>
+                <label><input type="checkbox" name="dia-semana" value="3" checked> Mié</label>
+                <label><input type="checkbox" name="dia-semana" value="4" checked> Jue</label>
+                <label><input type="checkbox" name="dia-semana" value="5" checked> Vie</label>
+                <label><input type="checkbox" name="dia-semana" value="6" checked> Sáb</label>
+                <label><input type="checkbox" name="dia-semana" value="0" checked> Dom</label>
+            </fieldset>
+
+            <label>Avisarme para comprar (días antes de que se terminen)
+                <input type="number" id="remedio-aviso" min="0" step="1" value="5">
+            </label>
+
+            <button type="submit">Guardar remedio</button>
+            <p id="remedio-mensaje" class="mensaje" aria-live="polite"></p>
+        </form>
+
+        <script src="../remedios.js"></script>
+        <script src="../pastillas.js"></script>
+    </body>
+</html>

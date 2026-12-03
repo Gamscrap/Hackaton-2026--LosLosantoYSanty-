@@ -17,58 +17,105 @@ const TIPOS = {
 };
 
 const hoy = new Date();
-const año = hoy.getFullYear();
-const mes = hoy.getMonth(); // 0-11
+let añoVista = hoy.getFullYear();
+let mesVista = hoy.getMonth(); // 0-11, mes que se está mostrando
 
-const tituloMes = new Intl.DateTimeFormat('es', {
-    month: 'long',
-    year: 'numeric'
-}).format(hoy);
-
-let evento = new Evento_dia(año, mes + 1, hoy.getDate(), USUARIO);
+let evento = new Evento_dia(añoVista, mesVista + 1, hoy.getDate(), USUARIO);
+const remedios = new GestorRemedios(USUARIO);
 
 // Formatea un número a 2 dígitos (para el input date)
 const dosDigitos = n => String(n).padStart(2, '0');
 
-/* ---------- Calendario ---------- */
-
-calendario.innerHTML = `<h2>${tituloMes}</h2>`;
-
 const nombresDias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
-nombresDias.forEach(nombre => {
+/* ---------- Calendario ---------- */
+
+function dibujarCalendario() {
+    calendario.innerHTML = '';
+
+    const tituloMes = new Intl.DateTimeFormat('es', { month: 'long', year: 'numeric' })
+        .format(new Date(añoVista, mesVista, 1));
+
+    // Encabezado con flechas para cambiar de mes
     const encabezado = document.createElement('div');
-    encabezado.textContent = nombre;
-    encabezado.classList.add('nombre-dia');
+    encabezado.classList.add('encabezado-mes');
+
+    const btnAnterior = document.createElement('button');
+    btnAnterior.type = 'button';
+    btnAnterior.textContent = '‹';
+    btnAnterior.classList.add('nav-mes');
+    btnAnterior.setAttribute('aria-label', 'Mes anterior');
+    btnAnterior.addEventListener('click', () => cambiarMes(-1));
+
+    const titulo = document.createElement('h2');
+    titulo.textContent = tituloMes;
+
+    const btnSiguiente = document.createElement('button');
+    btnSiguiente.type = 'button';
+    btnSiguiente.textContent = '›';
+    btnSiguiente.classList.add('nav-mes');
+    btnSiguiente.setAttribute('aria-label', 'Mes siguiente');
+    btnSiguiente.addEventListener('click', () => cambiarMes(1));
+
+    encabezado.append(btnAnterior, titulo, btnSiguiente);
     calendario.appendChild(encabezado);
-});
 
-const primerDia = new Date(año, mes, 1).getDay();
-const diasDelMes = new Date(año, mes + 1, 0).getDate();
+    nombresDias.forEach(nombre => {
+        const nombreDia = document.createElement('div');
+        nombreDia.textContent = nombre;
+        nombreDia.classList.add('nombre-dia');
+        calendario.appendChild(nombreDia);
+    });
 
-for (let espacio = 0; espacio < primerDia; espacio++) {
-    calendario.appendChild(document.createElement('div'));
+    const primerDia = new Date(añoVista, mesVista, 1).getDay();
+    const diasDelMes = new Date(añoVista, mesVista + 1, 0).getDate();
+
+    for (let espacio = 0; espacio < primerDia; espacio++) {
+        calendario.appendChild(document.createElement('div'));
+    }
+
+    for (let dia = 1; dia <= diasDelMes; dia++) {
+        const celda = document.createElement('button');
+        celda.type = 'button';
+        celda.textContent = dia;
+        celda.dataset.dia = dia;
+        celda.classList.add('dia');
+        celda.setAttribute('aria-pressed', 'false');
+        celda.setAttribute('aria-label', `${dia} de ${tituloMes}`);
+
+        if (añoVista === hoy.getFullYear() && mesVista === hoy.getMonth() && dia === hoy.getDate()) {
+            celda.classList.add('hoy');
+        }
+
+        celda.addEventListener('click', () => seleccionarDia(dia));
+        calendario.appendChild(celda);
+    }
+
+    marcarDias();
 }
 
-for (let dia = 1; dia <= diasDelMes; dia++) {
-    const celda = document.createElement('button');
-    celda.type = 'button';
-    celda.textContent = dia;
-    celda.dataset.dia = dia;
-    celda.classList.add('dia');
-    celda.setAttribute('aria-pressed', 'false');
-    celda.setAttribute('aria-label', `${dia} de ${tituloMes}`);
+function cambiarMes(cambio) {
+    mesVista += cambio;
+    if (mesVista < 0) { mesVista = 11; añoVista--; }
+    if (mesVista > 11) { mesVista = 0; añoVista++; }
 
-    celda.addEventListener('click', () => seleccionarDia(dia));
+    dibujarCalendario();
 
-    calendario.appendChild(celda);
+    // En el mes actual se selecciona hoy; en otros meses, el día 1
+    const esMesActual = añoVista === hoy.getFullYear() && mesVista === hoy.getMonth();
+    seleccionarDia(esMesActual ? hoy.getDate() : 1);
 }
 
-// Marca con un puntito los días que tienen eventos
-async function marcarDiasConEventos() {
-    const dias = await evento.getDiasConEventos(año, mes + 1);
+// Puntito en los días con eventos, borde naranja en el aviso de compra y rojo el día sin stock
+async function marcarDias() {
+    const diasEventos = await evento.getDiasConEventos(añoVista, mesVista + 1);
+    const diasAviso = remedios.diasConAviso(añoVista, mesVista + 1);
+
     calendario.querySelectorAll('.dia').forEach(celda => {
-        celda.classList.toggle('con-eventos', dias.has(Number(celda.dataset.dia)));
+        const dia = Number(celda.dataset.dia);
+        celda.classList.toggle('con-eventos', diasEventos.has(dia));
+        celda.classList.toggle('aviso-compra', diasAviso.comprar.has(dia));
+        celda.classList.toggle('sin-stock', diasAviso.sinStock.has(dia));
     });
 }
 
@@ -84,21 +131,33 @@ async function seleccionarDia(dia) {
     celda.setAttribute('aria-pressed', 'true');
 
     // El formulario arranca con la fecha del día elegido
-    inputFecha.value = `${año}-${dosDigitos(mes + 1)}-${dosDigitos(dia)}`;
+    inputFecha.value = `${añoVista}-${dosDigitos(mesVista + 1)}-${dosDigitos(dia)}`;
 
-    evento.setFecha(dia, mes + 1, año); // mes 1-12
-    await mostrarEventos(dia, mes + 1, año);
+    evento.setFecha(dia, mesVista + 1, añoVista); // mes 1-12
+    await mostrarDia(dia, mesVista + 1, añoVista);
 }
 
-async function mostrarEventos(dia, mesNum, añoNum) {
-    const eventos = await evento.getEventos(); // un solo pedido (y el JSON ya está en cache)
+async function mostrarDia(dia, mesNum, añoNum) {
+    const eventos = await evento.getEventos();
+    const itemsRemedios = remedios.itemsDelDia(aNumeroDia(añoNum, mesNum, dia));
 
     eventoDiv.innerHTML = '';
     const titulo = document.createElement('h3');
     titulo.textContent = `Eventos para ${dia}/${mesNum}/${añoNum}:`;
     eventoDiv.appendChild(titulo);
 
-    if (eventos.length === 0) {
+    // Primero los días sin stock, después los avisos de compra
+    const orden = { agotado: 0, comprar: 1 };
+    itemsRemedios
+        .sort((a, b) => orden[a.tipo] - orden[b.tipo])
+        .forEach(item => {
+            const p = document.createElement('p');
+            p.classList.add(`item-${item.tipo}`);
+            p.textContent = item.texto;
+            eventoDiv.appendChild(p);
+        });
+
+    if (eventos.length === 0 && itemsRemedios.length === 0) {
         const vacio = document.createElement('p');
         vacio.textContent = 'No hay eventos para este día.';
         eventoDiv.appendChild(vacio);
@@ -119,7 +178,7 @@ async function mostrarEventos(dia, mesNum, añoNum) {
     });
 }
 
-/* ---------- Formulario ---------- */
+/* ---------- Formulario de eventos ---------- */
 
 form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -144,15 +203,14 @@ form.addEventListener('submit', async e => {
     inputTitulo.value = '';
     inputNotas.value = '';
 
-    await marcarDiasConEventos();
-
-    // Si el evento es de este mes, mostramos ese día; si no, solo queda guardado
-    if (añoEv === año && mesEv === mes + 1) {
-        await seleccionarDia(diaEv);
-    }
+    // Vamos al mes del evento y lo mostramos
+    añoVista = añoEv;
+    mesVista = mesEv - 1;
+    dibujarCalendario();
+    await seleccionarDia(diaEv);
 });
 
 /* ---------- Inicio ---------- */
 
-marcarDiasConEventos();
+dibujarCalendario();
 seleccionarDia(hoy.getDate());

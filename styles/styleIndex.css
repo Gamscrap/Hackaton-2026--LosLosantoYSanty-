@@ -1,0 +1,14 @@
+body {
+    background-color: #EEEE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.miIcono {
+    width: 100px;
+    height: auto;
+    cursor: pointer;
+}
