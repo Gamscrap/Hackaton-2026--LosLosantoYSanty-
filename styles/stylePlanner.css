@@ -252,6 +252,25 @@ main {
     background: #546e7a;
 }
 
+/* Nombre arriba ocupando todo el ancho; botones Editar y Quitar abajo, en una línea */
+.planner-pastilla {
+    flex-wrap: wrap;
+}
+
+.planner-pastilla span {
+    flex: 1 1 100%;
+}
+
+.botones-pastilla {
+    display: flex;
+    gap: 4px;
+}
+
+.tabla-planner .botones-pastilla button {
+    padding: 3px 6px;
+    font-size: 11px;
+}
+
 @media (max-width: 600px) {
     body {
         padding: 16px;

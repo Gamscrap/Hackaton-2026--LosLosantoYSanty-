@@ -21,7 +21,15 @@ const selectorHorarioToma = document.getElementById('horario-toma');
 const listaPastillasToma = document.getElementById('lista-pastillas-toma');
 const botonAgregarFila = document.getElementById('agregar-fila-pastilla');
 const mensajeToma = document.getElementById('mensaje-toma');
+const tituloFormToma = document.getElementById('titulo-form-toma');
+const botonGuardarToma = document.getElementById('guardar-toma');
+const botonCancelarEdicion = document.getElementById('cancelar-edicion');
+const botonMarcarTodos = document.getElementById('marcar-todos-dias');
+const checksDias = [...formularioToma.querySelectorAll('input[name="dia-toma"]')];
 const celdasPlanner = new Map();
+
+// id de la toma que se está editando (null = se está agregando una nueva)
+let tomaEditandoId = null;
 
 const estadoInicial = cargarPlanner();
 let horarios = estadoInicial.horarios;
@@ -168,12 +176,23 @@ function dibujarTomas() {
         texto.textContent = `${nombre} (${dosis}) × ${toma.cantidad}`;
         pastilla.appendChild(texto);
 
+        const botonEditar = document.createElement('button');
+        botonEditar.type = 'button';
+        botonEditar.textContent = 'Editar';
+        botonEditar.setAttribute('aria-label', `Editar ${nombre} del planner`);
+        botonEditar.addEventListener('click', () => editarToma(toma.id));
+
         const botonQuitar = document.createElement('button');
         botonQuitar.type = 'button';
         botonQuitar.textContent = 'Quitar';
         botonQuitar.setAttribute('aria-label', `Quitar ${nombre} del planner`);
         botonQuitar.addEventListener('click', () => quitarToma(toma.id));
-        pastilla.appendChild(botonQuitar);
+
+        // Editar y Quitar juntos en la misma línea
+        const botones = document.createElement('div');
+        botones.className = 'botones-pastilla';
+        botones.append(botonEditar, botonQuitar);
+        pastilla.appendChild(botones);
 
         celda.appendChild(pastilla);
     });
@@ -199,12 +218,15 @@ function quitarHorario(horario) {
 function quitarToma(id) {
     const tomasNuevas = tomas.filter(toma => toma.id !== id);
     if (guardarPlanner(horarios, tomasNuevas, mensajeToma)) {
+        if (tomaEditandoId === id) {
+            salirModoEdicion();
+        }
         dibujarHorarios();
         mensajeToma.textContent = 'Se quitó la pastilla del planner.';
     }
 }
 
-function crearFilaPastilla() {
+function crearFilaPastilla(remedioId = '', cantidad = 1) {
     const fila = document.createElement('div');
     fila.className = 'fila-pastilla';
 
@@ -225,6 +247,7 @@ function crearFilaPastilla() {
         opcion.textContent = `${remedio.nombre} (${remedio.dosis} ${remedio.unidad})`;
         selectorRemedio.appendChild(opcion);
     });
+    selectorRemedio.value = remedioId;
     etiquetaRemedio.appendChild(selectorRemedio);
 
     const etiquetaCantidad = document.createElement('label');
@@ -234,7 +257,7 @@ function crearFilaPastilla() {
     inputCantidad.type = 'number';
     inputCantidad.min = '1';
     inputCantidad.step = '1';
-    inputCantidad.value = '1';
+    inputCantidad.value = String(cantidad);
     inputCantidad.required = true;
     etiquetaCantidad.appendChild(inputCantidad);
 
@@ -279,7 +302,10 @@ function agregarPastillasAlPlanner(event) {
     }
 
     const horario = selectorHorarioToma.value;
-    const tomasNuevas = tomas.map(toma => ({ ...toma }));
+    // Al editar, la toma original se reemplaza por lo que quedó en el formulario
+    const tomasNuevas = tomas
+        .filter(toma => toma.id !== tomaEditandoId)
+        .map(toma => ({ ...toma }));
 
     diasSeleccionados.forEach(dia => {
         selecciones.forEach(({ remedio, cantidad }) => {
@@ -305,13 +331,82 @@ function agregarPastillasAlPlanner(event) {
     });
 
     if (guardarPlanner(horarios, tomasNuevas, mensajeToma)) {
+        const estabaEditando = tomaEditandoId !== null;
         dibujarHorarios();
-        mensajeToma.textContent = 'Las pastillas se agregaron al planner semanal.';
-        formularioToma.reset();
-        listaPastillasToma.replaceChildren();
-        crearFilaPastilla();
+        salirModoEdicion();
+        mensajeToma.textContent = estabaEditando
+            ? 'Se guardaron los cambios.'
+            : 'Las pastillas se agregaron al planner semanal.';
     }
 }
+
+/* ---------- Editar una toma ya cargada ---------- */
+
+function editarToma(id) {
+    const toma = tomas.find(item => item.id === id);
+    if (!toma) {
+        return;
+    }
+
+    tomaEditandoId = id;
+
+    // Cargamos los datos de la toma en el formulario
+    formularioToma.reset();
+    selectorHorarioToma.value = toma.horario;
+    checksDias.forEach(check => {
+        check.checked = Number(check.value) === toma.dia;
+    });
+    actualizarBotonMarcarTodos();
+
+    listaPastillasToma.replaceChildren();
+    crearFilaPastilla(toma.remedioId, toma.cantidad);
+
+    tituloFormToma.textContent = 'Editar pastilla del planner';
+    botonGuardarToma.textContent = 'Guardar cambios';
+    botonCancelarEdicion.hidden = false;
+    mensajeToma.textContent = gestorRemedios.remedios.some(r => r.id === toma.remedioId)
+        ? ''
+        : 'Ese remedio ya no está cargado: elegí otro.';
+
+    formularioToma.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    selectorHorarioToma.focus({ preventScroll: true });
+}
+
+function salirModoEdicion() {
+    tomaEditandoId = null;
+    formularioToma.reset();
+    actualizarBotonMarcarTodos();
+    listaPastillasToma.replaceChildren();
+    if (gestorRemedios.remedios.length > 0) {
+        crearFilaPastilla();
+    }
+
+    tituloFormToma.textContent = 'Agregar pastilla(s) al planner';
+    botonGuardarToma.textContent = 'Guardar en el planner';
+    botonCancelarEdicion.hidden = true;
+}
+
+/* ---------- Botón "Marcar todos" los días ---------- */
+
+function actualizarBotonMarcarTodos() {
+    const todosMarcados = checksDias.every(check => check.checked);
+    botonMarcarTodos.textContent = todosMarcados ? 'Desmarcar todos' : 'Marcar todos';
+}
+
+botonMarcarTodos.addEventListener('click', () => {
+    const marcar = !checksDias.every(check => check.checked);
+    checksDias.forEach(check => {
+        check.checked = marcar;
+    });
+    actualizarBotonMarcarTodos();
+});
+
+checksDias.forEach(check => check.addEventListener('change', actualizarBotonMarcarTodos));
+
+botonCancelarEdicion.addEventListener('click', () => {
+    salirModoEdicion();
+    mensajeToma.textContent = 'Edición cancelada.';
+});
 
 formularioHorario.addEventListener('submit', event => {
     event.preventDefault();

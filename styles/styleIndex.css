@@ -14,7 +14,10 @@ body {
     padding: 32px 24px;
     font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
     color: #1b4332;
-    background: linear-gradient(160deg, #FFF0CC 0%, #b5bdf5 45%, #FFF0CC 100%);
+    /* Arriba: puntitos amarillo pastel (cada 26px). Abajo: el degradado de siempre */
+    background:
+        radial-gradient(circle, #f9d976 2.5px, transparent 3px) 0 0 / 26px 26px,
+        linear-gradient(160deg, #FFF0CC 0%, #b5bdf5 45%, #FFF0CC 100%);
 }
 
 /* ---------- Encabezado ---------- */

@@ -37,6 +37,7 @@
 
                         <fieldset class="dias-semana">
                             <legend>Días de la semana</legend>
+                            <button id="marcar-todos-dias" type="button">Marcar todos</button>
                             <label><input type="checkbox" name="dia-toma" value="1"> Lunes</label>
                             <label><input type="checkbox" name="dia-toma" value="2"> Martes</label>
                             <label><input type="checkbox" name="dia-toma" value="3"> Miércoles</label>
@@ -49,6 +50,7 @@
                         <div id="lista-pastillas-toma"></div>
                         <button id="agregar-fila-pastilla" type="button">Agregar otra pastilla</button>
                         <button id="guardar-toma" type="submit">Guardar en el planner</button>
+                        <button id="cancelar-edicion" type="button" hidden>Cancelar edición</button>
                     </fieldset>
                     <p id="mensaje-toma" aria-live="polite"></p>
                 </form>
