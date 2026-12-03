@@ -4,16 +4,58 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../styles/styleCalendario.css">
-        <title>planner de salud</title>
+        <link rel="stylesheet" href="../styles/stylePlanner.css">
+        <title>Planner semanal</title>
     </head>
 
     <body>
         <a href="../index.html">← Volver al inicio</a>
 
-        <p class="Portada">
-            Prototipo de planner
-        </p>
+        <main>
+            <h1 class="Portada">Planner semanal</h1>
+            <p class="descripcion">Organizá tus horarios de medicación durante la semana.</p>
+            <div class="contenedor-planner">
+                <form id="form-horario" class="controles-horarios">
+                    <label for="nuevo-horario">Agregar un horario</label>
+                    <input type="time" id="nuevo-horario" required>
+                    <button type="submit">Agregar horario</button>
+                    <p id="mensaje-horario" aria-live="polite"></p>
+                </form>
+                <div id="planner"></div>
+            </div>
 
+            <section class="tarjeta-form" aria-labelledby="titulo-form-toma">
+                <h2 id="titulo-form-toma">Agregar pastilla(s) al planner</h2>
+                <p id="sin-remedios" hidden>
+                    Primero cargá los remedios en <a href="pastillas.html">la página de pastillas</a>.
+                </p>
+                <form id="form-toma">
+                    <fieldset id="campos-toma">
+                        <label for="horario-toma">Horario
+                            <select id="horario-toma" required></select>
+                        </label>
+
+                        <fieldset class="dias-semana">
+                            <legend>Días de la semana</legend>
+                            <label><input type="checkbox" name="dia-toma" value="1"> Lunes</label>
+                            <label><input type="checkbox" name="dia-toma" value="2"> Martes</label>
+                            <label><input type="checkbox" name="dia-toma" value="3"> Miércoles</label>
+                            <label><input type="checkbox" name="dia-toma" value="4"> Jueves</label>
+                            <label><input type="checkbox" name="dia-toma" value="5"> Viernes</label>
+                            <label><input type="checkbox" name="dia-toma" value="6"> Sábado</label>
+                            <label><input type="checkbox" name="dia-toma" value="0"> Domingo</label>
+                        </fieldset>
+
+                        <div id="lista-pastillas-toma"></div>
+                        <button id="agregar-fila-pastilla" type="button">Agregar otra pastilla</button>
+                        <button id="guardar-toma" type="submit">Guardar en el planner</button>
+                    </fieldset>
+                    <p id="mensaje-toma" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+
+        <script src="../remedios.js"></script>
+        <script src="../planner.js"></script>
     </body>
 </html>
