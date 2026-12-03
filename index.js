@@ -19,7 +19,10 @@ function formatearEventos(eventos) {
         numeroDia: aNumeroDia(ev.año, ev.mes, ev.dia),
         hora: ev.hora ?? '',
         titulo: ev.titulo || 'Sin título',
-        detalle: ev.tipo ? TIPOS[ev.tipo] ?? ev.tipo : '',
+        detalle: [
+            ev.tipo ? TIPOS[ev.tipo] ?? ev.tipo : '',
+            ev.medicoNombre ? `${ev.medicoNombre} (${ev.medicoEspecialidad})` : ''
+        ].filter(Boolean).join(' · '),
         clase: ev.tipo ? `tipo-${ev.tipo}` : 'tipo-otro'
     }));
 }

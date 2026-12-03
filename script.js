@@ -6,6 +6,9 @@ const inputTitulo = document.getElementById('evento-titulo');
 const inputHora = document.getElementById('evento-hora');
 const inputTipo = document.getElementById('evento-tipo');
 const inputNotas = document.getElementById('evento-notas');
+const inputMedico = document.getElementById('evento-medico');
+const campoMedico = document.getElementById('campo-medico');
+const avisoSinMedicos = document.getElementById('sin-medicos');
 const mensajeForm = document.getElementById('form-mensaje');
 
 const USUARIO = 0;
@@ -15,6 +18,8 @@ const TIPOS = {
     vacuna: 'Vacuna',
     otro: 'Otro'
 };
+
+const gestorMedicos = new GestorMedicos(USUARIO);
 
 const hoy = new Date();
 let añoVista = hoy.getFullYear();
@@ -161,7 +166,8 @@ async function mostrarDia(dia, mesNum, añoNum) {
 
     eventos.forEach(ev => {
         const tipo = ev.tipo ? TIPOS[ev.tipo] ?? ev.tipo : '';
-        const detalle = [tipo, ev.notas].filter(Boolean).join(' · ');
+        const medico = ev.medicoNombre ? `${ev.medicoNombre} (${ev.medicoEspecialidad})` : '';
+        const detalle = [tipo, medico, ev.notas].filter(Boolean).join(' · ');
         const tarjeta = crearTarjeta(
             ev.tipo ? `tipo-${ev.tipo}` : 'tipo-otro',
             ev.hora || '--:--',
@@ -228,6 +234,31 @@ function crearTarjeta(clase, arriba, abajo, titulo, detalle) {
 
 /* ---------- Formulario de eventos ---------- */
 
+// Opciones del selector de médicos: los cargados + "Otro"
+function llenarSelectorMedicos() {
+    inputMedico.innerHTML = '';
+
+    gestorMedicos.medicos.forEach(medico => {
+        const opcion = document.createElement('option');
+        opcion.value = medico.id;
+        opcion.textContent = medico.texto();
+        inputMedico.appendChild(opcion);
+    });
+
+    const otro = document.createElement('option');
+    otro.value = 'otro';
+    otro.textContent = 'Otro';
+    inputMedico.appendChild(otro);
+}
+
+// El campo "Médico" aparece solo si el evento es un turno médico
+function actualizarCampoMedico() {
+    campoMedico.hidden = inputTipo.value !== 'turno';
+    avisoSinMedicos.hidden = gestorMedicos.medicos.length > 0;
+}
+
+inputTipo.addEventListener('change', actualizarCampoMedico);
+
 form.addEventListener('submit', async e => {
     e.preventDefault();
 
@@ -239,13 +270,26 @@ form.addEventListener('submit', async e => {
 
     const [añoEv, mesEv, diaEv] = inputFecha.value.split('-').map(Number);
 
-    evento.setFecha(diaEv, mesEv, añoEv);
-    evento.agregarEvento({
+    const datos = {
         titulo,
         hora: inputHora.value,
         tipo: inputTipo.value,
         notas: inputNotas.value.trim()
-    });
+    };
+
+    // Si es un turno con un médico cargado, guardamos sus datos.
+    // Guardamos también nombre y especialidad para que se sigan viendo si después se borra el médico.
+    if (inputTipo.value === 'turno' && inputMedico.value !== 'otro') {
+        const medico = gestorMedicos.buscar(inputMedico.value);
+        if (medico) {
+            datos.medicoId = medico.id;
+            datos.medicoNombre = medico.nombre;
+            datos.medicoEspecialidad = medico.especialidad;
+        }
+    }
+
+    evento.setFecha(diaEv, mesEv, añoEv);
+    evento.agregarEvento(datos);
 
     mensajeForm.textContent = `Evento guardado para el ${diaEv}/${mesEv}/${añoEv}.`;
     inputTitulo.value = '';
@@ -259,6 +303,9 @@ form.addEventListener('submit', async e => {
 });
 
 /* ---------- Inicio ---------- */
+
+llenarSelectorMedicos();
+actualizarCampoMedico();
 
 dibujarCalendario();
 seleccionarDia(hoy.getDate());

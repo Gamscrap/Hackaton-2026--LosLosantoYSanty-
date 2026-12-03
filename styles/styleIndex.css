@@ -74,18 +74,11 @@ body {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* Iconos en triángulo: dos arriba y uno abajo en el medio */
 .iconos {
     display: grid;
     grid-template-columns: repeat(2, 160px);
     gap: 24px;
     justify-content: center;
-}
-
-.icono-pastillas {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 160px;
 }
 
 .icono {

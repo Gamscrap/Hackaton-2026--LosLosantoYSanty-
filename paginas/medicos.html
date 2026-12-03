@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../styles/styleCalendario.css">
+        <title>Médicos</title>
+    </head>
+
+    <body>
+        <a href="../index.html">← Volver al inicio</a>
+
+        <p class="Portada">
+            Mis médicos
+        </p>
+
+        <section id="lista-medicos"></section>
+
+        <form id="form-medico" class="tarjeta-form">
+            <h3>Nuevo médico</h3>
+
+            <label>Nombre completo
+                <input type="text" id="medico-nombre" maxlength="80" placeholder="Ej: Ana Pérez" required>
+            </label>
+
+            <label>Especialidad
+                <input type="text" id="medico-especialidad" maxlength="60" list="especialidades" placeholder="Ej: Cardiología" required>
+            </label>
+
+            <!-- Sugerencias al escribir la especialidad (igual se puede escribir otra) -->
+            <datalist id="especialidades">
+                <option value="Clínica médica">
+                <option value="Cardiología">
+                <option value="Dermatología">
+                <option value="Endocrinología">
+                <option value="Gastroenterología">
+                <option value="Ginecología">
+                <option value="Neurología">
+                <option value="Odontología">
+                <option value="Oftalmología">
+                <option value="Pediatría">
+                <option value="Psicología">
+                <option value="Psiquiatría">
+                <option value="Traumatología">
+            </datalist>
+
+            <button type="submit">Guardar médico</button>
+            <p id="medico-mensaje" class="mensaje" aria-live="polite"></p>
+        </form>
+
+        <script src="../medicos.js"></script>
+        <script src="../paginaMedicos.js"></script>
+        <script src="../musica.js"></script>
+    </body>
+</html>

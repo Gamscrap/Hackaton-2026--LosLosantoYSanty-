@@ -48,6 +48,16 @@
                     </select>
                 </label>
 
+                <!-- Solo se muestra cuando el tipo es "Turno médico" -->
+                <div id="campo-medico" hidden>
+                    <label>Médico
+                        <select id="evento-medico"></select>
+                    </label>
+                    <small id="sin-medicos" hidden>
+                        No tenés médicos cargados. <a href="./medicos.html">Cargar médicos</a>
+                    </small>
+                </div>
+
                 <label>Notas
                     <textarea id="evento-notas" rows="3" placeholder="Opcional"></textarea>
                 </label>
@@ -59,6 +69,7 @@
 
         <script src="../clases.js"></script>
         <script src="../remedios.js"></script>
+        <script src="../medicos.js"></script>
         <script src="../script.js"></script>
         <script src="../musica.js"></script>
     </body>
