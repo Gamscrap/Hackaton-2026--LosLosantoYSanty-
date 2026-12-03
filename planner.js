@@ -47,7 +47,6 @@ dias.forEach(dia => {
 
 const encabezadoAcciones = document.createElement('th');
 encabezadoAcciones.scope = 'col';
-encabezadoAcciones.textContent = 'Acciones';
 filaDias.appendChild(encabezadoAcciones);
 
 encabezado.appendChild(filaDias);

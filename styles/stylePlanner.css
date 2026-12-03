@@ -1,5 +1,5 @@
 body {
-    background-color: #f3f5f7;
+    background-color: #EEEE;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -35,7 +35,7 @@ main {
 .descripcion {
     margin: 0 0 20px;
     text-align: center;
-    color: #546e7a;
+    color: #555;
 }
 
 .contenedor-planner {
@@ -65,7 +65,7 @@ main {
     min-height: 36px;
     box-sizing: border-box;
     padding: 6px;
-    border: 1px solid #b0bec5;
+    border: 1px solid #ccc;
     border-radius: 5px;
     font: inherit;
 }
@@ -87,7 +87,7 @@ main {
 }
 
 .tabla-planner button:disabled {
-    background: #b0bec5;
+    background: #9e9e9e;
     cursor: not-allowed;
 }
 
@@ -96,7 +96,7 @@ main {
     flex-basis: 100%;
     min-height: 1em;
     margin: 0;
-    color: #455a64;
+    color: #555;
 }
 
 .tarjeta-form {
@@ -143,7 +143,7 @@ main {
     box-sizing: border-box;
     min-height: 36px;
     padding: 6px;
-    border: 1px solid #b0bec5;
+    border: 1px solid #ccc;
     border-radius: 5px;
     font: inherit;
 }
@@ -152,7 +152,7 @@ main {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 14px;
-    border: 1px solid #dce3e8;
+    border: 1px solid #ccc;
     border-radius: 5px;
 }
 
@@ -189,20 +189,20 @@ main {
 }
 
 .tarjeta-form button:disabled {
-    background: #b0bec5;
+    background: #9e9e9e;
     cursor: not-allowed;
 }
 
 .tabla-planner {
     width: 100%;
-    min-width: 850px;
+    min-width: 1340px;
     border-collapse: collapse;
     table-layout: fixed;
 }
 
 .tabla-planner th,
 .tabla-planner td {
-    border: 1px solid #dce3e8;
+    border: 1px solid #ccc;
     padding: 10px 8px;
     text-align: center;
 }
@@ -210,16 +210,20 @@ main {
 .tabla-planner thead th {
     position: sticky;
     top: 0;
-    background: #dcedf5;
-    color: #234b5c;
+    background: lightblue;
+    color: #263238;
 }
 
 .tabla-planner th:first-child {
-    width: 90px;
+    width: 50px;
+}
+
+.tabla-planner th:last-child {
+    width: 60px;
 }
 
 .tabla-planner tbody th {
-    background: #f6f9fa;
+    background: white;
     font-weight: 600;
 }
 
@@ -235,8 +239,9 @@ main {
     margin: 3px 0;
     padding: 5px;
     border-radius: 5px;
-    background: #e8f5e9;
-    color: #1b5e20;
+    background: #f1f8f4;
+    border-left: 5px solid #52b788;
+    color: #1b4332;
     text-align: left;
     overflow-wrap: anywhere;
 }
@@ -244,12 +249,12 @@ main {
 .tabla-planner .planner-pastilla button {
     flex: 0 0 auto;
     padding: 4px 7px;
-    background: #78909c;
+    background: #9e9e9e;
     font-size: 12px;
 }
 
 .tabla-planner .planner-pastilla button:hover {
-    background: #546e7a;
+    background: #757575;
 }
 
 @media (max-width: 600px) {
