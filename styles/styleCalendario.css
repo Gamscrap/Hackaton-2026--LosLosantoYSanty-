@@ -1,3 +1,13 @@
+/* =========================================================
+   TAMAÑOS DEL CALENDARIO: cambiá estos números y listo
+   ========================================================= */
+:root {
+    --ancho-calendario: 560px;   /* ancho total del calendario (y de la lista de eventos) */
+    --alto-dia: 64px;            /* alto de cada casillero de día */
+    --letra-dia: 20px;           /* tamaño del número del día */
+    --ancho-formulario: 360px;   /* ancho del formulario "Nuevo evento" */
+}
+
 body {
     background-color: #EEEE;
     display: flex;
@@ -19,7 +29,7 @@ body {
 /* ---------- Calendario ---------- */
 
 #calendario {
-    max-width: 420px;
+    max-width: var(--ancho-calendario);
     margin: 20px auto;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -42,6 +52,8 @@ body {
     cursor: pointer;
     font: inherit;
     position: relative;
+    height: var(--alto-dia);
+    font-size: var(--letra-dia);
 }
 
 .dia:hover {
@@ -78,7 +90,7 @@ body {
 /* ---------- Eventos del día ---------- */
 
 #Evento {
-    max-width: 420px;
+    max-width: var(--ancho-calendario);
     margin: 0 auto;
 }
 
@@ -89,7 +101,7 @@ body {
 /* ---------- Formulario ---------- */
 
 #form-evento {
-    max-width: 420px;
+    max-width: var(--ancho-formulario);
     margin: 20px auto;
     padding: 15px;
     background: white;
@@ -144,8 +156,54 @@ hr,
 #Evento,
 #form-evento {
     width: 100%;
-    max-width: 420px;
     box-sizing: border-box;
+}
+
+#form-evento {
+    max-width: var(--ancho-formulario);
+}
+
+/* ---------- Dos columnas: calendario a la izquierda, formulario a la derecha ---------- */
+
+.layout-calendario {
+    display: grid;
+    grid-template-columns: var(--ancho-calendario) var(--ancho-formulario);
+    gap: 40px;
+    align-items: start;   /* cada columna arranca arriba */
+    padding: 0 20px 20px;
+}
+
+.columna-calendario #calendario {
+    margin-top: 0;
+}
+
+.layout-calendario #form-evento {
+    margin: 0;
+    position: sticky;     /* el formulario queda a la vista al bajar */
+    top: 20px;
+}
+
+/* hr de la parte de arriba, del ancho de las dos columnas (+ 40px de separación) */
+hr {
+    max-width: calc(var(--ancho-calendario) + var(--ancho-formulario) + 40px);
+}
+
+/* En pantallas chicas, una columna (el formulario va abajo).
+   Si agrandás mucho el calendario, subí este número: tiene que ser más que
+   ancho-calendario + ancho-formulario + 80 (acá no se pueden usar las variables). */
+@media (max-width: 1000px) {
+    .layout-calendario {
+        grid-template-columns: minmax(0, var(--ancho-calendario));
+    }
+
+    .layout-calendario #form-evento {
+        position: static;
+        max-width: none;
+    }
+
+    hr {
+        max-width: var(--ancho-calendario);
+    }
 }
 
 /* ---------- Navegación de meses ---------- */
@@ -337,3 +395,90 @@ hr,
     gap: 8px;
     margin-top: 8px;
 }
+
+
+#Evento h3 {
+    margin: 10px 0 12px;
+}
+
+.lista-eventos {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.evento {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f1f8f4;
+    border-left: 5px solid #52b788;
+    color: #1b4332;
+}
+
+.evento .fecha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 64px;
+    line-height: 1.2;
+}
+
+.evento .fecha strong {
+    font-size: 17px;
+}
+
+.evento .fecha span {
+    font-size: 13px;
+    color: #52796f;
+}
+
+.evento .info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.evento .info span {
+    font-size: 14px;
+    color: #52796f;
+}
+
+/* Colores por tipo (iguales a "Próximos eventos") */
+.tipo-turno     { border-left-color: #1976d2; background: #e8f1fb; }
+.tipo-vacuna    { border-left-color: #8e44ad; background: #f4ecf8; }
+.tipo-pastilla  { border-left-color: #52b788; }
+.tipo-comprar   { border-left-color: #fb8c00; background: #fff4e5; }
+.tipo-sin-stock { border-left-color: #c62828; background: #ffebee; }
+
+.btn-eliminar {
+    border: 0;
+    background: transparent;
+    color: #9e9e9e;
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-eliminar:hover,
+.btn-eliminar:focus-visible {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.vacio {
+    color: #52796f;
+    font-style: italic;
+}
+
+

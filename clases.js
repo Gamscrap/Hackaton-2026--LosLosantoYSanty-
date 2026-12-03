@@ -62,14 +62,80 @@ class Evento_dia {
         }
     }
 
+    // Los eventos del JSON no se pueden borrar del archivo desde el navegador,
+    // así que guardamos en localStorage cuáles se eliminaron para no mostrarlos
+    claveOcultos() {
+        return `eventos_ocultos_User${this.usuario}`;
+    }
+
+    leerOcultos() {
+        try {
+            return JSON.parse(localStorage.getItem(this.claveOcultos())) ?? [];
+        } catch {
+            return [];
+        }
+    }
+
+    // Lista de eventos de un día, cada uno con su origen para poder eliminarlo
+    eventosDeFecha(data, locales, ocultos, año, mes, dia) {
+        const delJSON = (data.eventos?.[año]?.[mes]?.[dia] ?? [])
+            .map((ev, i) => ({ ...ev, origen: 'json', indice: i, año, mes, dia }))
+            .filter(ev => !ocultos.includes(`${año}-${mes}-${dia}-${ev.indice}`));
+        const deLocal = (locales?.[año]?.[mes]?.[dia] ?? [])
+            .map((ev, i) => ({ ...ev, origen: 'local', indice: i, año, mes, dia }));
+
+        return [...delJSON, ...deLocal].sort((a, b) => (a.hora ?? '').localeCompare(b.hora ?? ''));
+    }
+
     // Devuelve todos los eventos del día (JSON + localStorage), ordenados por hora
     async getEventos() {
         const { año, mes, dia } = this.Fecha;
         const data = await this.cargarJSON();
-        const delJSON = data.eventos?.[año]?.[mes]?.[dia] ?? [];
-        const locales = this.leerLocal()?.[año]?.[mes]?.[dia] ?? [];
+        return this.eventosDeFecha(data, this.leerLocal(), this.leerOcultos(), año, mes, dia);
+    }
 
-        return [...delJSON, ...locales].sort((a, b) => (a.hora ?? '').localeCompare(b.hora ?? ''));
+    // Todos los eventos de todas las fechas, en una lista (para "Próximos eventos")
+    async todosLosEventos() {
+        const data = await this.cargarJSON();
+        const locales = this.leerLocal();
+        const ocultos = this.leerOcultos();
+
+        // Juntamos todas las fechas que aparecen en el JSON o en localStorage
+        const fechas = new Set();
+        for (const fuente of [data.eventos ?? {}, locales]) {
+            for (const año in fuente) {
+                for (const mes in fuente[año]) {
+                    for (const dia in fuente[año][mes]) fechas.add(`${año}-${mes}-${dia}`);
+                }
+            }
+        }
+
+        return [...fechas].flatMap(f => {
+            const [año, mes, dia] = f.split('-').map(Number);
+            return this.eventosDeFecha(data, locales, ocultos, año, mes, dia);
+        });
+    }
+
+    // Borra un evento (de localStorage) o lo oculta (si viene del JSON)
+    eliminarEvento(ev) {
+        if (ev.origen === 'json') {
+            const ocultos = this.leerOcultos();
+            ocultos.push(`${ev.año}-${ev.mes}-${ev.dia}-${ev.indice}`);
+            localStorage.setItem(this.claveOcultos(), JSON.stringify(ocultos));
+            return;
+        }
+
+        const todos = this.leerLocal();
+        const delDia = todos[ev.año]?.[ev.mes]?.[ev.dia];
+        if (!delDia) return;
+
+        delDia.splice(ev.indice, 1);
+        // Limpiamos las fechas que quedaron vacías
+        if (delDia.length === 0) delete todos[ev.año][ev.mes][ev.dia];
+        if (Object.keys(todos[ev.año][ev.mes]).length === 0) delete todos[ev.año][ev.mes];
+        if (Object.keys(todos[ev.año]).length === 0) delete todos[ev.año];
+
+        localStorage.setItem(this.claveStorage(), JSON.stringify(todos));
     }
 
     async read_evento(numEvento) {
@@ -84,10 +150,8 @@ class Evento_dia {
 
     // Días de un mes que tienen al menos un evento (para marcarlos en el calendario)
     async getDiasConEventos(año, mes) {
-        const data = await this.cargarJSON();
-        const delJSON = Object.keys(data.eventos?.[año]?.[mes] ?? {});
-        const locales = Object.keys(this.leerLocal()?.[año]?.[mes] ?? {});
-        return new Set([...delJSON, ...locales].map(Number));
+        const todos = await this.todosLosEventos();
+        return new Set(todos.filter(ev => ev.año === año && ev.mes === mes).map(ev => ev.dia));
     }
 
     // Guarda un evento nuevo en localStorage para la fecha actual del objeto

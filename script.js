@@ -143,39 +143,87 @@ async function mostrarDia(dia, mesNum, añoNum) {
 
     eventoDiv.innerHTML = '';
     const titulo = document.createElement('h3');
-    titulo.textContent = `Eventos para ${dia}/${mesNum}/${añoNum}:`;
+    titulo.textContent = `Eventos del ${dia}/${mesNum}/${añoNum}`;
     eventoDiv.appendChild(titulo);
+
+    const lista = document.createElement('ul');
+    lista.classList.add('lista-eventos');
 
     // Primero los días sin stock, después los avisos de compra
     const orden = { agotado: 0, comprar: 1 };
     itemsRemedios
         .sort((a, b) => orden[a.tipo] - orden[b.tipo])
         .forEach(item => {
-            const p = document.createElement('p');
-            p.classList.add(`item-${item.tipo}`);
-            p.textContent = item.texto;
-            eventoDiv.appendChild(p);
+            const clase = item.tipo === 'agotado' ? 'tipo-sin-stock' : 'tipo-comprar';
+            const etiqueta = item.tipo === 'agotado' ? 'Sin stock' : 'Comprar';
+            lista.appendChild(crearTarjeta(clase, 'Aviso', etiqueta, item.texto, ''));
         });
 
-    if (eventos.length === 0 && itemsRemedios.length === 0) {
+    eventos.forEach(ev => {
+        const tipo = ev.tipo ? TIPOS[ev.tipo] ?? ev.tipo : '';
+        const detalle = [tipo, ev.notas].filter(Boolean).join(' · ');
+        const tarjeta = crearTarjeta(
+            ev.tipo ? `tipo-${ev.tipo}` : 'tipo-otro',
+            ev.hora || '--:--',
+            'hs',
+            ev.titulo || 'Sin título',
+            detalle
+        );
+
+        const btnEliminar = document.createElement('button');
+        btnEliminar.type = 'button';
+        btnEliminar.classList.add('btn-eliminar');
+        btnEliminar.textContent = '✕';
+        btnEliminar.title = 'Eliminar evento';
+        btnEliminar.setAttribute('aria-label', `Eliminar ${ev.titulo || 'evento'}`);
+        btnEliminar.addEventListener('click', async () => {
+            if (!confirm(`¿Eliminar "${ev.titulo || 'este evento'}"?`)) return;
+            evento.eliminarEvento(ev);
+            await marcarDias();
+            await mostrarDia(dia, mesNum, añoNum);
+        });
+
+        tarjeta.appendChild(btnEliminar);
+        lista.appendChild(tarjeta);
+    });
+
+    if (lista.children.length === 0) {
         const vacio = document.createElement('p');
+        vacio.classList.add('vacio');
         vacio.textContent = 'No hay eventos para este día.';
         eventoDiv.appendChild(vacio);
         return;
     }
 
-    eventos.forEach((ev, i) => {
-        const p = document.createElement('p');
-        p.classList.add('evento-item');
-        const tipo = ev.tipo ? ` [${TIPOS[ev.tipo] ?? ev.tipo}]` : '';
-        p.textContent = `Evento ${i + 1}${tipo}: ${ev.titulo || 'Sin título'}, Horario: ${ev.hora || 'Sin hora'}`;
-        if (ev.notas) {
-            const notas = document.createElement('small');
-            notas.textContent = ` — ${ev.notas}`;
-            p.appendChild(notas);
-        }
-        eventoDiv.appendChild(p);
-    });
+    eventoDiv.appendChild(lista);
+}
+
+// Tarjeta con el mismo estilo que "Próximos eventos" del inicio
+function crearTarjeta(clase, arriba, abajo, titulo, detalle) {
+    const item = document.createElement('li');
+    item.classList.add('evento', clase);
+
+    const columna = document.createElement('div');
+    columna.classList.add('fecha');
+    const fuerte = document.createElement('strong');
+    fuerte.textContent = arriba;
+    const chico = document.createElement('span');
+    chico.textContent = abajo;
+    columna.append(fuerte, chico);
+
+    const info = document.createElement('div');
+    info.classList.add('info');
+    const tituloEl = document.createElement('strong');
+    tituloEl.textContent = titulo;
+    info.appendChild(tituloEl);
+    if (detalle) {
+        const detalleEl = document.createElement('span');
+        detalleEl.textContent = detalle;
+        info.appendChild(detalleEl);
+    }
+
+    item.append(columna, info);
+    return item;
 }
 
 /* ---------- Formulario de eventos ---------- */

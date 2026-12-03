@@ -4,18 +4,50 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="./styles/styleIndex.css">
-        <title>Inicio</title>
+        <title>OrganizaSalud</title>
     </head>
 
     <body>
-        <a href="./paginas/calendario.html">
-            <img src="./img/calendariopng.png" alt="Icono de calendario que abre la página del calendario" class="miIcono">
-        </a>
-        <a href="./paginas/planner.html">
-            <img src="./img/plannerSemanalpng.png" alt="Icono de planificador que abre la página del planificador" class="miIcono">
-        </a>
-        <a href="./paginas/pastillas.html">
-            <img src="./img/pastillas.png" alt="Icono de stock de remedios que abre la página del stock" class="miIcono">
-        </a>
+        <header class="encabezado">
+            <h1>OrganizaSalud</h1>
+            <p class="subtitulo">Gestioná tu salud con facilidad</p>
+        </header>
+
+        <main class="contenido">
+            <!-- Columna izquierda: presentación e iconos -->
+            <section class="inicio">
+                <p class="presentacion">
+                    Anotá tus turnos médicos, vacunas y controles en el calendario,
+                    llevá el stock de tus remedios y recibí un aviso antes de que se terminen.
+                    Todo en un solo lugar, para que no se te pase nada.
+                </p>
+
+                <nav class="iconos" aria-label="Secciones">
+                    <a href="./paginas/planner.html" class="icono icono-planner">
+                        <img src="./img/plannerSemanalpng.png" alt="">
+                        <span>Planner</span>
+                    </a>
+                    <a href="./paginas/calendario.html" class="icono icono-calendario">
+                        <img src="./img/calendariopng.png" alt="">
+                        <span>Calendario</span>
+                    </a>
+                    <a href="./paginas/pastillas.html" class="icono icono-pastillas">
+                        <img src="./img/pastillas.png" alt="">
+                        <span>Remedios</span>
+                    </a>
+                </nav>
+            </section>
+
+            <!-- Columna derecha: próximos eventos -->
+            <aside class="proximos">
+                <h2>Próximos eventos</h2>
+                <ul id="lista-proximos"></ul>
+                <a href="./paginas/calendario.html" class="ver-todo">Ver calendario completo →</a>
+            </aside>
+        </main>
+
+        <script src="./clases.js"></script>
+        <script src="./remedios.js"></script>
+        <script src="./index.js"></script>
     </body>
 </html>

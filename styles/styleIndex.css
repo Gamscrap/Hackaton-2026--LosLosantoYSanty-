@@ -1,14 +1,223 @@
-body {
-    background-color: #EEEE;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
+/* ---------- Base ---------- */
+
+* {
+    box-sizing: border-box;
 }
 
-.miIcono {
-    width: 100px;
-    height: auto;
-    cursor: pointer;
+html {
+    background: #b2d6c6; /* color de fondo si la página es más larga que el degradado */
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 24px;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    color: #1b4332;
+    background: linear-gradient(160deg, #FFF0CC 0%, #b5bdf5 45%, #FFF0CC 100%);
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.subtitulo {
+    margin: 8px 0 0;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+/* ---------- Dos columnas ---------- */
+
+.contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* ---------- Columna izquierda ---------- */
+
+.inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.presentacion {
+    max-width: 520px;
+    margin: 0;
+    padding: 20px 24px;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Iconos en triángulo: dos arriba y uno abajo en el medio */
+.iconos {
+    display: grid;
+    grid-template-columns: repeat(2, 160px);
+    gap: 24px;
+    justify-content: center;
+}
+
+.icono-pastillas {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 160px;
+}
+
+.icono {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px 16px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: #1b4332;
+    font-weight: 600;
+    font-size: 17px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.icono img {
+    width: 96px;
+    height: 96px;
+}
+
+.icono:hover,
+.icono:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.icono:focus-visible {
+    outline: 3px solid #1b4332;
+    outline-offset: 3px;
+}
+
+/* ---------- Columna derecha: próximos eventos ---------- */
+
+.proximos {
+    padding: 24px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.proximos h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+}
+
+#lista-proximos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.evento {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f1f8f4;
+    border-left: 5px solid #52b788;
+}
+
+.fecha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 72px;
+    line-height: 1.2;
+}
+
+.fecha strong {
+    font-size: 18px;
+}
+
+.fecha span {
+    font-size: 13px;
+    color: #52796f;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.info span {
+    font-size: 14px;
+    color: #52796f;
+}
+
+/* Colores por tipo de evento */
+.tipo-turno     { border-left-color: #1976d2; background: #e8f1fb; }
+.tipo-vacuna    { border-left-color: #8e44ad; background: #f4ecf8; }
+.tipo-pastilla  { border-left-color: #52b788; }
+.tipo-comprar   { border-left-color: #fb8c00; background: #fff4e5; }
+.tipo-sin-stock { border-left-color: #c62828; background: #ffebee; }
+
+.vacio {
+    color: #52796f;
+    font-style: italic;
+}
+
+.ver-todo {
+    display: inline-block;
+    margin-top: 16px;
+    color: #2d6a4f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ver-todo:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Pantallas chicas: una columna ---------- */
+
+@media (max-width: 800px) {
+    .contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado h1 {
+        font-size: 36px;
+    }
+
+    .iconos {
+        grid-template-columns: repeat(2, 130px);
+    }
+
+    .icono-pastillas {
+        width: 130px;
+    }
 }
