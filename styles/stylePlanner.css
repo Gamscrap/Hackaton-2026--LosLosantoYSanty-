@@ -1,0 +1,271 @@
+body {
+    background-color: #f3f5f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #263238;
+    font-family: Arial, sans-serif;
+}
+
+body > a {
+    align-self: flex-start;
+    color: #1565c0;
+    text-decoration: none;
+}
+
+body > a:hover {
+    text-decoration: underline;
+}
+
+main {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.Portada {
+    text-align: center;
+    font-size: 28px;
+    margin: 24px 0 8px;
+}
+
+.descripcion {
+    margin: 0 0 20px;
+    text-align: center;
+    color: #546e7a;
+}
+
+.contenedor-planner {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgb(38 50 56 / 10%);
+}
+
+.controles-horarios {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px;
+    flex-wrap: wrap;
+}
+
+.controles-horarios label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.controles-horarios input {
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 1px solid #b0bec5;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.controles-horarios button,
+.tabla-planner button {
+    border: 0;
+    border-radius: 5px;
+    padding: 9px 12px;
+    background: #1976d2;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.controles-horarios button:hover,
+.tabla-planner button:hover:not(:disabled) {
+    background: #1565c0;
+}
+
+.tabla-planner button:disabled {
+    background: #b0bec5;
+    cursor: not-allowed;
+}
+
+#mensaje-horario,
+#mensaje-toma {
+    flex-basis: 100%;
+    min-height: 1em;
+    margin: 0;
+    color: #455a64;
+}
+
+.tarjeta-form {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgb(38 50 56 / 10%);
+}
+
+.tarjeta-form h2 {
+    margin: 0 0 16px;
+}
+
+#sin-remedios {
+    margin-bottom: 0;
+}
+
+#form-toma,
+#campos-toma {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#campos-toma {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#form-toma label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 600;
+}
+
+#form-toma select,
+#form-toma input {
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 6px;
+    border: 1px solid #b0bec5;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.dias-semana {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    border: 1px solid #dce3e8;
+    border-radius: 5px;
+}
+
+.dias-semana legend {
+    font-weight: 600;
+}
+
+.dias-semana label {
+    flex-direction: row !important;
+    align-items: center;
+    font-weight: normal !important;
+}
+
+.fila-pastilla {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 120px auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.tarjeta-form button {
+    align-self: flex-start;
+    border: 0;
+    border-radius: 5px;
+    padding: 9px 12px;
+    background: #1976d2;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tarjeta-form button:hover:not(:disabled) {
+    background: #1565c0;
+}
+
+.tarjeta-form button:disabled {
+    background: #b0bec5;
+    cursor: not-allowed;
+}
+
+.tabla-planner {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.tabla-planner th,
+.tabla-planner td {
+    border: 1px solid #dce3e8;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.tabla-planner thead th {
+    position: sticky;
+    top: 0;
+    background: #dcedf5;
+    color: #234b5c;
+}
+
+.tabla-planner th:first-child {
+    width: 90px;
+}
+
+.tabla-planner tbody th {
+    background: #f6f9fa;
+    font-weight: 600;
+}
+
+.tabla-planner td {
+    height: 34px;
+}
+
+.planner-pastilla {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 3px 0;
+    padding: 5px;
+    border-radius: 5px;
+    background: #e8f5e9;
+    color: #1b5e20;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.tabla-planner .planner-pastilla button {
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    background: #78909c;
+    font-size: 12px;
+}
+
+.tabla-planner .planner-pastilla button:hover {
+    background: #546e7a;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .Portada {
+        font-size: 24px;
+    }
+
+    .fila-pastilla {
+        grid-template-columns: 1fr 90px;
+    }
+
+    .fila-pastilla button {
+        grid-column: 1 / -1;
+    }
+}
