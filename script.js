@@ -13,7 +13,6 @@ const mensajeForm = document.getElementById('form-mensaje');
 
 const USUARIO = 0;
 const TIPOS = {
-    pastilla: 'Pastilla',
     turno: 'Turno médico',
     vacuna: 'Vacuna',
     otro: 'Otro'

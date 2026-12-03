@@ -9,14 +9,19 @@
 }
 
 body {
+<<<<<<< HEAD
     background:
         linear-gradient(160deg, #FFF0CC 0%, #b5bdf5 45%, #FFF0CC 100%);
+=======
+>>>>>>> 972ac44e239f37ed8eefc7b524329cc21a5fbd4e
     display: flex;
     flex-direction: column;
     justify-content: center; 
     align-items: center;    
     min-height: 100vh;
-    margin: 0;     
+    margin: 0;
+    background:
+        linear-gradient(160deg, #FFF0CC 0%, #b5bdf5 45%, #FFF0CC 100%);
 }
 
 .Portada {

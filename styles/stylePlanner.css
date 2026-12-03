@@ -9,6 +9,9 @@ body {
     box-sizing: border-box;
     color: #263238;
     font-family: Arial, sans-serif;
+    
+    background:
+    linear-gradient(160deg, #FFF0CC 0%, #b5bdf5 45%, #FFF0CC 100%);
 }
 
 body > a {
